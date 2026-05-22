@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>COLLECTOR 2030 — David Kracov 단독전 · 청담 컨템포러리 갤러리</title>
+<meta name="description" content="COLLECTOR 2030 — 서울 청담동의 컨템포러리 아트 갤러리. 현재 전시: David Kracov." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F5F2EB; --paper-2:#EFEBE1; --ink:#16140F; --ink-soft:#3a3730;
+    --muted:#7a756a; --line:rgba(22,20,15,.16); --line-soft:rgba(22,20,15,.08);
+    --accent:#8A6A36;
+    --serif-en:"Bodoni Moda", serif; --serif-kr:"Noto Serif KR", serif;
+    --sans-en:"Jost", sans-serif; --sans-kr:"Noto Sans KR", sans-serif;
+    --maxw:1280px; --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans-kr);
+    font-weight:300; line-height:1.7; letter-spacing:.01em; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  body::before{ content:""; position:fixed; inset:0; z-index:9999; pointer-events:none; opacity:.045; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(22px,5vw,72px);}
+  .label{ font-family:var(--sans-en); font-weight:400; font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); }
+
+  /* NAV */
+  header{ position:fixed; top:0; left:0; right:0; z-index:100; transition:background .5s var(--ease), border-color .5s var(--ease); border-bottom:1px solid transparent; }
+  header.scrolled{ background:rgba(245,242,235,.82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line-soft); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:78px; }
+  .brand{ display:flex; align-items:baseline; gap:.5em; }
+  .brand .b-name{ font-family:var(--serif-en); font-weight:500; font-size:22px; }
+  .brand .b-year{ font-family:var(--sans-en); font-weight:300; font-size:12px; letter-spacing:.45em; padding-left:.15em; color:var(--ink-soft); }
+  nav.menu{ display:flex; gap:36px; align-items:center; }
+  nav.menu a{ font-family:var(--sans-en); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft); position:relative; padding:6px 0; }
+  nav.menu a::after{ content:""; position:absolute; left:0; bottom:0; height:1px; width:0; background:var(--ink); transition:width .4s var(--ease); }
+  nav.menu a:hover::after{ width:100%; }
+  .nav-toggle{ display:none; background:none; border:0; cursor:pointer; padding:8px; }
+  .nav-toggle span{ display:block; width:24px; height:1px; background:var(--ink); margin:5px 0; transition:.3s var(--ease); }
+
+  /* HERO */
+  .hero{ position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:78px; }
+  .hero .eyebrow{ overflow:hidden; }
+  .hero .eyebrow span{ display:inline-block; transform:translateY(110%); }
+  .lockup{ margin:18px 0 0; line-height:.92; }
+  .lockup .lk-collector{ font-family:var(--serif-en); font-weight:400; font-size:clamp(58px,15.5vw,236px); letter-spacing:-.005em; }
+  .lockup .lk-2030{ display:block; font-family:var(--sans-en); font-weight:300; font-size:clamp(20px,5.2vw,72px); letter-spacing:.62em; padding-left:.18em; margin-top:.1em; color:var(--ink-soft); }
+  .hero-foot{ display:flex; flex-wrap:wrap; gap:40px 64px; align-items:flex-end; justify-content:space-between; margin-top:clamp(36px,7vh,86px); padding-top:26px; border-top:1px solid var(--line); }
+  .hero-tag{ font-family:var(--serif-kr); font-weight:300; font-size:clamp(16px,2vw,21px); max-width:34ch; line-height:1.6; }
+  .hero-tag em{ font-family:var(--serif-en); font-style:italic; }
+  .hero-meta{ text-align:right; }
+  .hero-meta .label{ display:block; margin-bottom:8px; }
+  .hero-meta .v{ font-family:var(--serif-en); font-size:20px; font-style:italic; letter-spacing:.02em; }
+  .scrollcue{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .scrollcue .label{ font-size:9px; }
+  .scrollcue .ln{ width:1px; height:46px; background:var(--line); position:relative; overflow:hidden; }
+  .scrollcue .ln::after{ content:""; position:absolute; top:-50%; left:0; width:100%; height:50%; background:var(--ink); animation:drop 2.2s var(--ease) infinite; }
+  @keyframes drop{ 0%{top:-50%} 60%,100%{top:100%} }
+
+  section{ padding:clamp(80px,12vh,150px) 0; position:relative; }
+  .sec-head{ display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:baseline; margin-bottom:54px; }
+  .sec-head .no{ font-family:var(--sans-en); font-size:12px; letter-spacing:.3em; color:var(--accent); }
+  .sec-title{ font-family:var(--serif-en); font-weight:400; font-size:clamp(30px,5vw,58px); line-height:1.04; }
+  .sec-title .kr{ display:block; font-family:var(--serif-kr); font-weight:300; font-size:.42em; color:var(--muted); letter-spacing:.05em; margin-top:.5em; }
+
+  /* EXHIBITION FEATURE */
+  .ex-feature{ display:grid; grid-template-columns:1.05fr 1fr; gap:clamp(28px,5vw,72px); align-items:center; }
+  .ex-visual{ position:relative; overflow:hidden; border:1px solid var(--line-soft); }
+  .ex-visual img{ display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:4/5; transition:transform 1.4s var(--ease); }
+  .ex-visual:hover img{ transform:scale(1.04); }
+  .ex-status{ position:absolute; top:22px; left:22px; font-family:var(--sans-en); font-size:10px; letter-spacing:.3em; text-transform:uppercase; background:var(--ink); color:var(--paper); padding:7px 12px; z-index:2; }
+  .ex-body .label{ display:block; margin-bottom:18px; }
+  .ex-body h3{ font-family:var(--serif-en); font-weight:400; font-size:clamp(34px,4.4vw,58px); margin:0 0 4px; line-height:1.02; }
+  .ex-body h3 .kr{ display:block; font-family:var(--serif-kr); font-size:.4em; color:var(--ink-soft); margin-top:.5em; letter-spacing:.04em; }
+  .ex-body .role{ font-family:var(--sans-en); letter-spacing:.16em; font-size:12px; text-transform:uppercase; color:var(--accent); margin:18px 0 22px; }
+  .ex-body p{ color:var(--ink-soft); max-width:48ch; margin:0 0 28px; }
+  .btn{ display:inline-flex; align-items:center; gap:12px; font-family:var(--sans-en); font-size:12px; letter-spacing:.22em; text-transform:uppercase; padding:14px 26px; border:1px solid var(--ink); color:var(--ink); transition:.4s var(--ease); cursor:pointer; background:none; }
+  .btn:hover{ background:var(--ink); color:var(--paper); }
+  .btn .ar{ transition:transform .4s var(--ease); }
+  .btn:hover .ar{ transform:translateX(5px); }
+
+  /* WORKS (masonry) */
+  .works-grid{ column-count:3; column-gap:18px; }
+  .work{ position:relative; break-inside:avoid; margin-bottom:18px; cursor:zoom-in; overflow:hidden; background:var(--paper-2); border:1px solid var(--line-soft); }
+  .work img{ display:block; width:100%; height:auto; transition:transform 1.2s var(--ease), filter .5s var(--ease); }
+  .work:hover img{ transform:scale(1.05); }
+  .work .cap{ position:absolute; left:0; right:0; bottom:0; padding:40px 18px 16px; display:flex; justify-content:space-between; align-items:flex-end; gap:10px;
+    background:linear-gradient(to top, rgba(15,13,9,.78), transparent); color:#fff; opacity:0; transform:translateY(8px); transition:.45s var(--ease); }
+  .work:hover .cap{ opacity:1; transform:none; }
+  .work .cap .t{ font-family:var(--serif-en); font-style:italic; font-size:19px; line-height:1.1; }
+  .work .cap .n{ font-family:var(--sans-en); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.7); }
+  .work .plus{ position:absolute; top:14px; right:14px; width:30px; height:30px; border:1px solid rgba(255,255,255,.7); border-radius:50%; color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; opacity:0; transition:.4s var(--ease); background:rgba(15,13,9,.25); }
+  .work:hover .plus{ opacity:1; }
+  .works-note{ margin-top:34px; font-size:13px; color:var(--muted); }
+
+  /* ARTIST (dark) */
+  .artist{ background:var(--ink); color:var(--paper); }
+  .artist .sec-head .no{ color:#c9a86a; }
+  .artist .sec-title{ color:var(--paper); }
+  .artist .sec-title .kr{ color:rgba(245,242,235,.55); }
+  .artist-grid{ display:grid; grid-template-columns:1fr 1.15fr; gap:clamp(34px,6vw,80px); align-items:center; }
+  .artist-photo{ overflow:hidden; border:1px solid rgba(245,242,235,.14); }
+  .artist-photo img{ display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:5/4; }
+  .artist-lead{ font-family:var(--serif-en); font-weight:400; font-size:clamp(23px,3vw,38px); line-height:1.32; }
+  .artist-lead em{ font-style:italic; color:#d9bd8a; }
+  .artist-body{ color:rgba(245,242,235,.72); font-size:15px; margin:22px 0 0; max-width:52ch; }
+  .artist-body .kr{ display:block; margin-top:16px; }
+  .artist-stats{ display:flex; flex-wrap:wrap; gap:34px 48px; margin-top:40px; border-top:1px solid rgba(245,242,235,.18); padding-top:30px; }
+  .stat .n{ font-family:var(--serif-en); font-size:clamp(26px,3vw,38px); line-height:1; }
+  .stat .l{ font-family:var(--sans-en); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:rgba(245,242,235,.55); margin-top:10px; }
+
+  /* VISIT */
+  .visit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(34px,6vw,80px); align-items:start; }
+  .info-block{ border-top:1px solid var(--line); padding-top:22px; margin-bottom:40px; }
+  .info-block .label{ display:block; margin-bottom:14px; }
+  .info-block .big{ font-family:var(--serif-kr); font-weight:300; font-size:clamp(19px,2.3vw,26px); line-height:1.5; }
+  .info-block .sub{ color:var(--muted); font-size:14px; margin-top:8px; }
+  .info-block a.lnk{ border-bottom:1px solid var(--line); transition:border-color .3s var(--ease); }
+  .info-block a.lnk:hover{ border-color:var(--ink); }
+  .hours-row{ display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--line-soft); font-size:15px; }
+  .hours-row span:first-child{ color:var(--ink-soft); }
+  .hours-row span:last-child{ font-family:var(--sans-en); letter-spacing:.06em; }
+  .hours-row.closed span{ color:var(--muted); }
+  .map-card{ position:relative; aspect-ratio:1/1.06; border:1px solid var(--line); overflow:hidden; background:var(--paper-2); }
+  .map-card .grid-bg{ position:absolute; inset:0; opacity:.5; background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px); background-size:46px 46px; }
+  .map-card .road{ position:absolute; left:-10%; right:-10%; top:62%; height:34px; background:#e4dcc9; transform:rotate(-7deg); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .map-card .road.b{ top:38%; left:auto; width:30px; right:34%; height:60%; transform:rotate(4deg); }
+  .map-card .pin{ position:absolute; left:50%; top:48%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; }
+  .map-card .pin .dot{ width:16px; height:16px; border-radius:50% 50% 50% 0; background:var(--ink); transform:rotate(-45deg); box-shadow:0 6px 18px rgba(22,20,15,.28); }
+  .map-card .pin .lab{ margin-top:14px; font-family:var(--serif-en); font-size:15px; background:var(--paper); padding:5px 12px; border:1px solid var(--line); }
+  .map-card .openview{ position:absolute; left:18px; right:18px; bottom:18px; display:flex; justify-content:space-between; align-items:center; font-family:var(--sans-en); font-size:11px; letter-spacing:.2em; text-transform:uppercase; }
+  .map-card .openview a{ border-bottom:1px solid var(--ink); padding-bottom:2px; }
+
+  /* FOOTER */
+  footer{ background:var(--ink); color:var(--paper); padding:clamp(70px,10vh,120px) 0 40px; }
+  .foot-top{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; padding-bottom:60px; border-bottom:1px solid rgba(245,242,235,.18); }
+  .foot-brand .fb-name{ font-family:var(--serif-en); font-size:clamp(34px,5vw,64px); line-height:.95; }
+  .foot-brand .fb-year{ font-family:var(--sans-en); font-weight:300; letter-spacing:.55em; font-size:clamp(13px,1.4vw,18px); color:rgba(245,242,235,.6); display:block; margin-top:.3em; padding-left:.2em; }
+  .foot-brand p{ color:rgba(245,242,235,.6); margin-top:26px; max-width:34ch; font-size:14px; }
+  .foot-col h4{ font-family:var(--sans-en); font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:rgba(245,242,235,.5); font-weight:400; margin:0 0 20px; }
+  .foot-col a, .foot-col p{ display:block; color:rgba(245,242,235,.85); margin:0 0 13px; font-size:14px; transition:color .3s var(--ease); }
+  .foot-col a:hover{ color:#d9bd8a; }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; padding-top:34px; font-family:var(--sans-en); font-size:11px; letter-spacing:.14em; color:rgba(245,242,235,.45); text-transform:uppercase; }
+  .foot-policy{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; padding-top:40px; }
+  .foot-policy a{ font-family:var(--sans-kr); font-size:13px; color:rgba(245,242,235,.78); transition:color .3s var(--ease); }
+  .foot-policy a:hover{ color:#d9bd8a; }
+  .foot-policy a.strong{ font-weight:500; color:rgba(245,242,235,.95); }
+  .foot-policy .div{ width:1px; height:11px; background:rgba(245,242,235,.22); }
+  .foot-legal{ margin-top:22px; font-family:var(--sans-kr); font-weight:300; font-size:12.5px; line-height:1.8; color:rgba(245,242,235,.5); max-width:120ch; letter-spacing:0; }
+  .foot-corp{ margin-top:24px; font-family:var(--sans-kr); font-size:12.5px; color:rgba(245,242,235,.55); letter-spacing:.01em; }
+  @media(max-width:560px){ .foot-policy{ gap:10px 14px; } .foot-policy .div{ display:none; } }
+
+  /* LIGHTBOX */
+  .lb{ position:fixed; inset:0; z-index:1000; background:rgba(18,16,11,.94); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .4s var(--ease); }
+  .lb.open{ opacity:1; pointer-events:auto; }
+  .lb img{ max-width:88vw; max-height:80vh; object-fit:contain; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .lb .lb-cap{ position:absolute; bottom:30px; left:0; right:0; text-align:center; color:rgba(255,255,255,.85); font-family:var(--serif-en); font-style:italic; font-size:18px; }
+  .lb .lb-cap small{ display:block; font-family:var(--sans-en); font-style:normal; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:8px; }
+  .lb button{ position:absolute; background:none; border:1px solid rgba(255,255,255,.4); color:#fff; width:50px; height:50px; border-radius:50%; cursor:pointer; font-size:20px; transition:.3s var(--ease); display:flex; align-items:center; justify-content:center; }
+  .lb button:hover{ background:rgba(255,255,255,.12); border-color:#fff; }
+  .lb .lb-close{ top:28px; right:28px; width:46px; height:46px; }
+  .lb .lb-prev{ left:24px; top:50%; transform:translateY(-50%); }
+  .lb .lb-next{ right:24px; top:50%; transform:translateY(-50%); }
+
+  /* reveal */
+  .rv{ opacity:0; transform:translateY(26px); transition:opacity 1s var(--ease), transform 1s var(--ease); }
+  .rv.in{ opacity:1; transform:none; }
+  .rv-d1{ transition-delay:.08s } .rv-d2{ transition-delay:.16s } .rv-d3{ transition-delay:.24s }
+  .load .lockup .lk-collector,.load .lockup .lk-2030{ opacity:0; transform:translateY(40px); }
+  .lk-collector,.lk-2030{ transition:opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+  .lk-2030{ transition-delay:.18s; }
+  .load .hero-foot{ opacity:0; transform:translateY(20px); }
+  .hero-foot{ transition:opacity 1s var(--ease) .4s, transform 1s var(--ease) .4s; }
+  .load .hero .eyebrow span{ transition:transform .9s var(--ease) .15s; }
+
+  @media(max-width:1000px){ .works-grid{ column-count:2; } }
+  @media(max-width:900px){
+    .nav-toggle{ display:block; }
+    nav.menu{ position:fixed; inset:0; background:var(--paper); flex-direction:column; justify-content:center; gap:30px; transform:translateY(-100%); transition:transform .55s var(--ease); z-index:90; }
+    nav.menu.open{ transform:none; }
+    nav.menu a{ font-size:16px; letter-spacing:.18em; }
+    .ex-feature{ grid-template-columns:1fr; }
+    .artist-grid{ grid-template-columns:1fr; }
+    .visit-grid{ grid-template-columns:1fr; }
+    .foot-top{ grid-template-columns:1fr; gap:48px; }
+  }
+  @media(max-width:560px){
+    .hero-foot{ flex-direction:column; align-items:flex-start; gap:24px; }
+    .hero-meta{ text-align:left; }
+    .works-grid{ column-count:1; }
+  }
+</style>
+</head>
+<body class="load">
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Collector 2030 home">
+      <span class="b-name">Collector</span><span class="b-year">2030</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#exhibition">Exhibition</a>
+      <a href="#works">Works</a>
+      <a href="#artist">Artist</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button class="nav-toggle" id="toggle" aria-label="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="label">Contemporary Art Gallery · Cheongdam, Seoul</span></div>
+    <h1 class="lockup">
+      <span class="lk-collector">Collector</span>
+      <span class="lk-2030">2030</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-tag">금속의 빛으로 탄생한 나비가 날아오르는 곳.<br><em>David Kracov</em>의 컬러와 환희를 청담동에서 만나다.</p>
+      <div class="hero-meta">
+        <span class="label">Now Exhibiting</span>
+        <span class="v">David Kracov</span>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue"><span class="label">Scroll</span><span class="ln"></span></div>
+</section>
+
+<!-- EXHIBITION -->
+<section id="exhibition">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="no">01</span>
+      <h2 class="sec-title">Exhibition<span class="kr">전시</span></h2>
+    </div>
+    <div class="ex-feature">
+      <div class="ex-visual rv">
+        <span class="ex-status">On View</span>
+        <img src="images/butterfly-heart.jpg" alt="David Kracov — 나비 하트 메탈 조각" />
+      </div>
+      <div class="ex-body rv rv-d2">
+        <span class="label">Solo Exhibition · 현재 전시</span>
+        <h3>David Kracov<span class="kr">데이비드 크라코프</span></h3>
+        <p class="role">Painted Metal Sculpture · 1968, Boston</p>
+        <p>전(前) 디즈니 애니메이터 출신의 컨템포러리 아티스트. 단 한 장의 강판을 손으로 오려 채색하는 3차원 메탈 월 조각으로, 나비·하트·꽃·음표가 공중으로 쏟아지는 듯한 환희의 순간을 만들어 냅니다. COLLECTOR 2030에서 그의 대표 연작을 소개합니다.</p>
+        <a class="btn" href="#works">작품 보기 <span class="ar">&#8594;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="no">02</span>
+      <h2 class="sec-title">Works<span class="kr">작품</span></h2>
+    </div>
+    <div class="works-grid rv" id="grid">
+      <figure class="work"><span class="plus">+</span><img src="images/love.jpg" alt="Love — David Kracov"><figcaption class="cap"><span class="t">Love</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/butterfly-heart.jpg" alt="Butterfly Heart — David Kracov"><figcaption class="cap"><span class="t">Butterfly Heart</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/flower-lips.jpg" alt="Flower Lips — David Kracov"><figcaption class="cap"><span class="t">Flower Lips</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/hot-air-balloons.jpg" alt="Hot Air Balloons — David Kracov"><figcaption class="cap"><span class="t">Hot Air Balloons</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/bang.jpg" alt="Bang! — David Kracov"><figcaption class="cap"><span class="t">Bang!</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/pop.jpg" alt="Pop! — David Kracov"><figcaption class="cap"><span class="t">Pop!</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/musical-notes.jpg" alt="Musical Notes — David Kracov"><figcaption class="cap"><span class="t">Musical Notes</span><span class="n">David Kracov</span></figcaption></figure>
+      <figure class="work"><span class="plus">+</span><img src="images/installation-view.jpg" alt="Installation View — David Kracov"><figcaption class="cap"><span class="t">Installation View</span><span class="n">David Kracov</span></figcaption></figure>
+    </div>
+    <p class="works-note">* 작품명은 설명을 위한 임시 표기입니다. 실제 작품명 · 사이즈 · 매체 · 에디션 정보로 교체하세요.</p>
+  </div>
+</section>
+
+<!-- ARTIST -->
+<section class="artist" id="artist">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="no">03</span>
+      <h2 class="sec-title">Artist<span class="kr">작가 소개</span></h2>
+    </div>
+    <div class="artist-grid">
+      <div class="artist-photo rv"><img src="images/installation-view.jpg" alt="David Kracov 설치 전경"></div>
+      <div class="rv rv-d2">
+        <p class="artist-lead">A former animator who taught <em>metal to take flight.</em></p>
+        <p class="artist-body">
+          David Kracov(데이비드 크라코프, 1968년 보스턴 출생)는 12세에 보스턴 미술관에 작품을 전시한 최연소 작가 중 한 명이었고, 로드아일랜드 디자인학교(RISD)를 거쳐 애니메이터로 활동했습니다.
+          <span class="kr">이후 단일 강판을 손으로 오려 채색하는 메탈 월 조각으로 전향했으며, 나비가 책에서 쏟아져 나오는 대표작 &lsquo;Book of Life&rsquo;를 비롯해 하트 · 꽃 · 음표 · 팝아트 모티프로 희망과 긍정의 메시지를 담은 작업을 이어오고 있습니다. 그의 작품은 아시아 · 유럽 · 북미의 갤러리와 럭셔리 호텔, 세계적 컬렉터들의 소장품에 자리하고 있습니다.</span>
+        </p>
+        <div class="artist-stats">
+          <div class="stat"><div class="n">1968</div><div class="l">Born, Boston</div></div>
+          <div class="stat"><div class="n">RISD</div><div class="l">Rhode Island School of Design</div></div>
+          <div class="stat"><div class="n">Metal</div><div class="l">Hand-cut & painted</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="no">04</span>
+      <h2 class="sec-title">Visit<span class="kr">방문 안내</span></h2>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <div class="info-block rv">
+          <span class="label">Address · 주소</span>
+          <div class="big">서울 강남구 도산대로99길 17, 1층</div>
+          <div class="sub">7호선 청담역 13번 출구에서 871m · 주차 가능</div>
+        </div>
+        <div class="info-block rv rv-d1">
+          <span class="label">Hours · 운영 시간</span>
+          <div class="hours-row"><span>월 — 토 Mon–Sat</span><span>11:00 – 17:00</span></div>
+          <div class="hours-row closed"><span>일 · 공휴일 Sun · Holiday</span><span>휴관 Closed</span></div>
+          <div class="sub">* 오픈 시간 · 휴무일은 실제 운영에 맞게 조정하세요.</div>
+        </div>
+        <div class="info-block rv rv-d2">
+          <span class="label">Contact · 연락처</span>
+          <div class="big"><a class="lnk" href="tel:050713645639">0507-1364-5639</a></div>
+          <div class="sub"><a class="lnk" href="mailto:collector2030@gmail.com">collector2030@gmail.com</a> · <a class="lnk" href="http://collector2030.com/" target="_blank" rel="noopener">collector2030.com</a><br>단체 관람 및 프라이빗 뷰잉 문의 환영</div>
+        </div>
+      </div>
+      <div class="map-card rv rv-d1">
+        <div class="grid-bg"></div>
+        <div class="road"></div>
+        <div class="road b"></div>
+        <div class="pin"><div class="dot"></div><div class="lab">Collector 2030</div></div>
+        <div class="openview">
+          <span>Cheongdam-dong</span>
+          <a href="https://map.naver.com/p/entry/place/1556734105" target="_blank" rel="noopener">네이버 지도 &#8594;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="fb-name">Collector</div>
+        <span class="fb-year">2030</span>
+        <p>서울 청담동에서 동시대 미술을 수집하고 소개하는 컨템포러리 갤러리.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>서울 강남구 도산대로99길 17, 1층</p>
+        <p>11:00 – 17:00</p>
+        <a href="https://map.naver.com/p/entry/place/1556734105" target="_blank" rel="noopener">길찾기 / Directions</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:050713645639">0507-1364-5639</a>
+        <a href="mailto:collector2030@gmail.com">collector2030@gmail.com</a>
+      </div>
+    </div>
+    <div class="foot-policy">
+      <a href="#" class="strong">개인정보처리방침</a>
+      <span class="div"></span>
+      <a href="#">경매약관</a>
+      <span class="div"></span>
+      <a href="#">내부관리규정</a>
+      <span class="div"></span>
+      <a href="#">윤리경영</a>
+      <span class="div"></span>
+      <a href="#">신용정보활용체제</a>
+    </div>
+    <p class="foot-legal">
+      (주)collector2030이 매도인인 경우를 제외하고, 사이트상의 모든 상품 및 거래에 대하여 (주)collector2030은 통신판매중개자이며 통신판매의 당사자가 아닙니다. 따라서 (주)collector2030은 상품·거래정보 및 거래에 대하여 책임을 지지 않습니다. collector2030 웹사이트의 콘텐츠(이미지/문자/영상/화면 등)에 대한 무단 복제, 배포, 전송, 게시, 크롤링/스크래핑 등 행위는 저작권법, 부정경쟁방지 및 영업비밀보호에 관한 법률 등 관련 법령에 의하여 금지됩니다.
+    </p>
+    <div class="foot-bottom">
+      <span>© 2026 Collector 2030. All rights reserved.</span>
+      <span>Cheongdam · Seoul</span>
+    </div>
+    <p class="foot-corp">(주)collector2030 · 대표이사 함다현</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="close">&times;</button>
+  <button class="lb-prev" id="lbPrev" aria-label="previous">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" id="lbNext" aria-label="next">&#8250;</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>{ hdr.classList.toggle('scrolled', scrollY>40); },{passive:true});
+
+  const tg=document.getElementById('toggle'), menu=document.getElementById('menu');
+  tg.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  const eb=document.querySelector('.hero .eyebrow span');
+  eb.style.transform='translateY(110%)';
+  addEventListener('load',()=>{ document.body.classList.remove('load'); eb.style.transform='translateY(0)'; });
+  setTimeout(()=>{ document.body.classList.remove('load'); eb.style.transform='translateY(0)'; },600);
+
+  const io=new IntersectionObserver((ents)=>{ ents.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // Lightbox
+  const figs=[...document.querySelectorAll('#grid .work')];
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  let idx=0;
+  function show(i){
+    idx=(i+figs.length)%figs.length;
+    const f=figs[idx];
+    lbImg.src=f.querySelector('img').src;
+    const t=f.querySelector('.cap .t').textContent;
+    const n=f.querySelector('.cap .n').textContent;
+    lbCap.innerHTML=t+'<small>'+n+'</small>';
+  }
+  function open(i){ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  figs.forEach((f,i)=>f.addEventListener('click',()=>open(i)));
+  document.getElementById('lbClose').addEventListener('click',close);
+  document.getElementById('lbNext').addEventListener('click',e=>{e.stopPropagation();show(idx+1);});
+  document.getElementById('lbPrev').addEventListener('click',e=>{e.stopPropagation();show(idx-1);});
+  lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
+  addEventListener('keydown',e=>{ if(!lb.classList.contains('open'))return; if(e.key==='Escape')close(); if(e.key==='ArrowRight')show(idx+1); if(e.key==='ArrowLeft')show(idx-1); });
+</script>
+</body>
+</html>
